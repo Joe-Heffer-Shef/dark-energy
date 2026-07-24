@@ -1,2 +1,12 @@
+# GPD runtime state (machine-local / transient)
 GPD/state.json.bak
 GPD/state.json.lock
+GPD/init-progress.json
+
+# Personal / machine-specific Claude Code overrides
+.claude/settings.local.json
+
+# OS / editor cruft
+.DS_Store
+*.swp
+*~
