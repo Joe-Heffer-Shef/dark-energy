@@ -1,0 +1,388 @@
+{
+  "project_reference": {
+    "project_md_updated": null,
+    "core_research_question": null,
+    "current_focus": null
+  },
+  "project_contract": {
+    "schema_version": 1,
+    "scope": {
+      "question": "What region of screened dark-energy scalar parameter space can current and near-future precision atom-interferometric gravimetry exclude, using a model-independent parametrization of the induced anomalous acceleration?",
+      "in_scope": [
+        "Model-independent parametrization of the anomalous acceleration a screened dark-energy scalar induces on an unscreened single-atom test mass in a vacuum-chamber atom interferometer",
+        "Sensitivity/reach forecast producing exclusion curves over the screened dark-energy parameter space for current and near-future cold-atom interferometers",
+        "Validation by recovering at least one published Berkeley atom-interferometry exclusion bound in the appropriate limit"
+      ],
+      "out_of_scope": [
+        "Direct detection of uniform cosmological vacuum density via its Newtonian tidal acceleration",
+        "Casimir vacuum-energy weighing (Archimedes-type) and QCD/electroweak condensate weak-equivalence-principle tests",
+        "Local dark-matter overdensity, stream, or ultralight wave dark-matter searches"
+      ],
+      "unresolved_questions": [
+        "Which screening-model limits (chameleon, symmetron, dilaton) can the model-independent parametrization faithfully represent, and where does it break down?",
+        "Which near-future atom-interferometer noise budget should define the projected-reach scenario?"
+      ]
+    },
+    "context_intake": {
+      "must_read_refs": [
+        "Ref-hamilton-2015",
+        "Ref-jaffe-2017",
+        "Ref-sabulsky-2019",
+        "Ref-burrage-sakstein-2018"
+      ],
+      "must_include_prior_outputs": [],
+      "user_asserted_anchors": [],
+      "known_good_baselines": [],
+      "context_gaps": [
+        "Near-future atom-interferometer noise budget for the projected-reach scenario not yet fixed"
+      ],
+      "crucial_inputs": [
+        "Published Berkeley exclusion curves used as the recovery-validation target",
+        "Burrage and Sakstein screened-fifth-force parametrization as the model-independent framework"
+      ]
+    },
+    "approach_policy": {
+      "formulations": [
+        "Effective screened-fifth-force parametrization (screening charge / density-suppressed Yukawa acceleration) mapped onto atom-interferometer source-mass and chamber geometry"
+      ],
+      "allowed_estimator_families": [
+        "Reach forecast derived from a realistic atom-interferometer noise-and-systematics budget"
+      ],
+      "forbidden_estimator_families": [
+        "Idealized sensitivity assumed without a grounded noise budget"
+      ],
+      "allowed_fit_families": [
+        "Screening-model-motivated parametrizations with explicitly stated model-limit validity"
+      ],
+      "forbidden_fit_families": [
+        "Purely generic parametrization that cannot be mapped back to any concrete screening model"
+      ],
+      "stop_and_rethink_conditions": [
+        "The framework cannot reproduce any published Berkeley exclusion curve in its own limit",
+        "The model-independent parametrization silently requires chameleon-specific screening assumptions and presents them as universal"
+      ]
+    },
+    "observables": [
+      {
+        "id": "obs-reach",
+        "name": "Atom-interferometer reach in screened dark-energy parameter space",
+        "kind": "curve",
+        "definition": "Excluded or reachable region in the effective coupling versus screening parameter plane for a given interferometer configuration",
+        "regime": null,
+        "units": null
+      }
+    ],
+    "claims": [
+      {
+        "id": "claim-recover",
+        "statement": "The forecasting framework reproduces at least one published Berkeley atom-interferometry exclusion curve within a stated tolerance when fed that experiment's source-mass, chamber, and atom configuration",
+        "claim_kind": "other",
+        "observables": [
+          "obs-reach"
+        ],
+        "deliverables": [
+          "deliv-validation-plot"
+        ],
+        "acceptance_tests": [
+          "test-recover"
+        ],
+        "references": [
+          "Ref-hamilton-2015",
+          "Ref-jaffe-2017",
+          "Ref-sabulsky-2019"
+        ],
+        "parameters": [],
+        "hypotheses": [],
+        "quantifiers": [],
+        "conclusion_clauses": [],
+        "proof_deliverables": []
+      },
+      {
+        "id": "claim-reach",
+        "statement": "The model-independent framework yields exclusion/reach curves over screened dark-energy parameter space for current and near-future atom interferometers, continuous with the validated published bound in the current-technology limit",
+        "claim_kind": "other",
+        "observables": [
+          "obs-reach"
+        ],
+        "deliverables": [
+          "deliv-reach-plot"
+        ],
+        "acceptance_tests": [
+          "test-reach"
+        ],
+        "references": [
+          "Ref-burrage-sakstein-2018"
+        ],
+        "parameters": [],
+        "hypotheses": [],
+        "quantifiers": [],
+        "conclusion_clauses": [],
+        "proof_deliverables": []
+      }
+    ],
+    "deliverables": [
+      {
+        "id": "deliv-validation-plot",
+        "kind": "figure",
+        "path": "GPD/results/validation-recovered-bound.pdf",
+        "description": "Reproduction of a published Berkeley exclusion curve using the forecasting framework, overlaid on the published curve",
+        "must_contain": [
+          "published Berkeley exclusion curve overlay",
+          "framework-reproduced exclusion curve",
+          "stated agreement tolerance"
+        ]
+      },
+      {
+        "id": "deliv-reach-plot",
+        "kind": "figure",
+        "path": "GPD/results/reach-forecast.pdf",
+        "description": "Projected exclusion/reach over screened dark-energy parameter space for current and near-future atom interferometers",
+        "must_contain": [
+          "current-technology reach curve",
+          "near-future reach curve",
+          "existing published bounds shown for context"
+        ]
+      }
+    ],
+    "acceptance_tests": [
+      {
+        "id": "test-recover",
+        "subject": "claim-recover",
+        "kind": "benchmark",
+        "procedure": "Feed a published Berkeley experiment's source-mass, chamber, and atom configuration into the framework and compare the resulting exclusion curve against the published curve over the published parameter range",
+        "pass_condition": "The reproduced exclusion boundary agrees with the published curve within the stated tolerance across the published parameter range",
+        "evidence_required": [
+          "deliv-validation-plot",
+          "Ref-hamilton-2015"
+        ],
+        "automation": "hybrid"
+      },
+      {
+        "id": "test-reach",
+        "subject": "claim-reach",
+        "kind": "benchmark",
+        "procedure": "Verify the projected reach curve reduces to the validated published bound in the current-technology, published-configuration limit and scales consistently as sensitivity is improved",
+        "pass_condition": "The reach curve coincides with the recovered published bound in that limit within tolerance and varies monotonically and physically with sensitivity",
+        "evidence_required": [
+          "deliv-reach-plot",
+          "deliv-validation-plot"
+        ],
+        "automation": "hybrid"
+      }
+    ],
+    "references": [
+      {
+        "id": "Ref-hamilton-2015",
+        "kind": "paper",
+        "locator": "Hamilton et al., Science 349, 849 (2015), arXiv:1502.03888",
+        "aliases": [
+          "Hamilton 2015"
+        ],
+        "role": "benchmark",
+        "why_it_matters": "First atom-interferometry constraint on chameleon dark energy; primary recovery-validation target",
+        "applies_to": [
+          "claim-recover"
+        ],
+        "carry_forward_to": [
+          "planning",
+          "execution",
+          "verification"
+        ],
+        "must_surface": true,
+        "required_actions": [
+          "read",
+          "compare",
+          "cite"
+        ]
+      },
+      {
+        "id": "Ref-jaffe-2017",
+        "kind": "paper",
+        "locator": "Jaffe et al., Nature Physics 13, 938 (2017), arXiv:1612.05171",
+        "aliases": [
+          "Jaffe 2017"
+        ],
+        "role": "benchmark",
+        "why_it_matters": "Improved atom-interferometry screened-field bound with a source mass inside the vacuum chamber",
+        "applies_to": [
+          "claim-recover"
+        ],
+        "carry_forward_to": [
+          "planning",
+          "execution",
+          "verification"
+        ],
+        "must_surface": true,
+        "required_actions": [
+          "read",
+          "compare",
+          "cite"
+        ]
+      },
+      {
+        "id": "Ref-sabulsky-2019",
+        "kind": "paper",
+        "locator": "Sabulsky et al., Phys. Rev. Lett. 123, 061102 (2019), arXiv:1812.08244",
+        "aliases": [
+          "Sabulsky 2019"
+        ],
+        "role": "benchmark",
+        "why_it_matters": "Atom-interferometry constraint on chameleon and symmetron dark energy; recovery-validation cross-check",
+        "applies_to": [
+          "claim-recover"
+        ],
+        "carry_forward_to": [
+          "planning",
+          "execution",
+          "verification"
+        ],
+        "must_surface": true,
+        "required_actions": [
+          "read",
+          "compare",
+          "cite"
+        ]
+      },
+      {
+        "id": "Ref-burrage-sakstein-2018",
+        "kind": "paper",
+        "locator": "Burrage and Sakstein, Living Rev. Relativity 21, 1 (2018), arXiv:1709.09071",
+        "aliases": [
+          "Burrage-Sakstein 2018"
+        ],
+        "role": "background",
+        "why_it_matters": "Canonical screened-fifth-force and atom-interferometry parametrization reference for the model-independent framework",
+        "applies_to": [
+          "claim-reach"
+        ],
+        "carry_forward_to": [
+          "planning",
+          "execution",
+          "verification"
+        ],
+        "must_surface": true,
+        "required_actions": [
+          "read",
+          "use",
+          "cite"
+        ]
+      }
+    ],
+    "forbidden_proxies": [
+      {
+        "id": "fp-idealized-sensitivity",
+        "subject": "claim-reach",
+        "proxy": "A reach curve built on an assumed or idealized interferometer sensitivity not tied to a real noise budget",
+        "reason": "Would look like reach while skipping the grounded sensitivity that makes the forecast credible"
+      },
+      {
+        "id": "fp-qualitative-recovery",
+        "subject": "claim-recover",
+        "proxy": "Claiming validation from qualitative agreement without reproducing the published exclusion boundary within tolerance",
+        "reason": "Qualitative match would masquerade as recovering a known published bound"
+      }
+    ],
+    "links": [
+      {
+        "id": "link-recover",
+        "source": "claim-recover",
+        "target": "deliv-validation-plot",
+        "relation": "supports",
+        "verified_by": [
+          "test-recover"
+        ]
+      },
+      {
+        "id": "link-reach",
+        "source": "claim-reach",
+        "target": "deliv-reach-plot",
+        "relation": "supports",
+        "verified_by": [
+          "test-reach"
+        ]
+      }
+    ],
+    "uncertainty_markers": {
+      "weakest_anchors": [
+        "Model-independence of screening: the parametrization may not faithfully map onto both chameleon and symmetron limits"
+      ],
+      "unvalidated_assumptions": [
+        "The near-future atom-interferometer noise budget is achievable as projected"
+      ],
+      "competing_explanations": [],
+      "disconfirming_observations": [
+        "The framework cannot reproduce any published Berkeley exclusion curve in its own limit",
+        "Matching data requires chameleon-specific assumptions, breaking the claimed model-independence"
+      ]
+    }
+  },
+  "position": {
+    "current_phase": null,
+    "current_phase_name": null,
+    "total_phases": null,
+    "current_plan": null,
+    "total_plans_in_phase": null,
+    "status": null,
+    "last_activity": null,
+    "last_activity_desc": null,
+    "progress_percent": 0,
+    "paused_at": null
+  },
+  "active_calculations": [],
+  "intermediate_results": [],
+  "open_questions": [
+    "Which screening-model limits (chameleon, symmetron, dilaton) can the model-independent parametrization faithfully represent, and where does it break down?",
+    "Which near-future atom-interferometer noise budget should define the projected-reach scenario?"
+  ],
+  "resolved_questions": [],
+  "performance_metrics": {
+    "rows": []
+  },
+  "decisions": [],
+  "approximations": [],
+  "convention_lock": {
+    "metric_signature": null,
+    "fourier_convention": null,
+    "natural_units": null,
+    "gauge_choice": null,
+    "regularization_scheme": null,
+    "renormalization_scheme": null,
+    "coordinate_system": null,
+    "spin_basis": null,
+    "state_normalization": null,
+    "coupling_convention": null,
+    "index_positioning": null,
+    "time_ordering": null,
+    "commutation_convention": null,
+    "levi_civita_sign": null,
+    "generator_normalization": null,
+    "covariant_derivative_sign": null,
+    "gamma_matrix_convention": null,
+    "creation_annihilation_order": null,
+    "custom_conventions": {}
+  },
+  "propagated_uncertainties": [],
+  "pending_todos": [],
+  "blockers": [],
+  "continuation": {
+    "schema_version": 1,
+    "handoff": {
+      "resume_file": null,
+      "stopped_at": null,
+      "last_result_id": null,
+      "recorded_at": null,
+      "recorded_by": null
+    },
+    "bounded_segment": null,
+    "machine": {
+      "recorded_at": null,
+      "hostname": null,
+      "platform": null
+    }
+  },
+  "contract_alignment": {
+    "confirmed_at": null,
+    "confirmed_contract_hash": null,
+    "confirmed_context_hash": null
+  }
+}
