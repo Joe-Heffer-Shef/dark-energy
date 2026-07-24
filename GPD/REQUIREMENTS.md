@@ -82,7 +82,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 | ----------- | ----- | ------ |
-| DERV-01 | Phase 1: Theory framework & model-independence scoping | Pending |
+| DERV-01 | Phase 1: Theory framework & model-independence scoping | Ready to plan |
 | SIMU-01 | Phase 2: Field-profile solver setup & benchmarking | Pending |
 | VALD-01 | Phase 3: Berkeley-bound recovery (validation gate) | Pending |
 | CALC-01 | Phase 4: Noise-and-systematics budget | Pending |
@@ -97,4 +97,4 @@ Which phases cover which requirements. Updated during roadmap creation.
 ---
 
 _Requirements defined: 2026-07-24_
-_Last updated: 2026-07-24 after initial definition_
+_Last updated: 2026-07-24 after roadmap creation (5 phases, 5/5 requirements mapped)_
